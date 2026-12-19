@@ -2,7 +2,7 @@ const user = getUser();
 if(!user){
     window.location.href = 'login.html';
 }else if(user.role !== 'admin'){
-    window.location.href = 'home.html';
+    window.location.href = 'index.html';
 }
 
 setupNavbar();

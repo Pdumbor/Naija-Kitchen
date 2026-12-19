@@ -15,7 +15,7 @@ function login(e){
         }
         localStorage.setItem('token',result.token);
         localStorage.setItem('user',JSON.stringify(result.user));
-        window.location.href = 'home.html';
+        window.location.href = 'index.html';
     })
     .catch(error=>{
         showServerProblem();

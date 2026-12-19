@@ -22,7 +22,7 @@ function getOrders(){
 
         if(myOrders.length === 0){
             document.getElementById('orderList').innerHTML =
-                '<p class="text-muted">You have not placed any order yet. <a href="index.html">Go to the menu</a></p>';
+                '<p class="text-muted">You have not placed any order yet. <a href="menu.html">Go to the menu</a></p>';
             return;
         }
 

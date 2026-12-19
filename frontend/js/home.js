@@ -20,7 +20,7 @@ function getPopular(){
             }
             cards += `
             <div class="col-6 col-md-3">
-              <a href="index.html" class="text-decoration-none text-dark">
+              <a href="menu.html" class="text-decoration-none text-dark">
                 <div class="card h-100 shadow-sm">
                   ${picture}
                   <div class="card-body">
