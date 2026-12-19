@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | Naija Kitchen</title>
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/logo.jpg">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="home.html">Naija Kitchen</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item ">
+            <a class="nav-link" href="home.html">Home</a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link active" href="index.html">Menu</a>
+          </li>
+          <li class="nav-item not-admin">
+            <a class="nav-link" href="home.html#about">About Us</a>
+          </li>
+          <li class="nav-item not-admin">
+            <a class="nav-link" href="home.html#contact">Contact Us</a>
+          </li>
+          <li class="nav-item customer-only">
+            <a class="nav-link" href="orders.html">My Orders</a>
+          </li>
+          <li class="nav-item admin-only">
+            <a class="nav-link" href="admin-menu.html">Manage Menu</a>
+          </li>
+          <li class="nav-item admin-only">
+            <a class="nav-link" href="admin-orders.html">Orders</a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center">
+        <button class="btn btn-outline-light me-2 not-admin" data-bs-toggle="modal" data-bs-target="#cartModal" onclick="showCart()">
+          Cart <span class="badge bg-warning text-dark" id="cartCount">0</span>
+        </button>
+          <span class="navbar-text me-2 d-none d-xl-inline user-only" id="userEmail"></span>
+          <a class="btn btn-outline-light btn-sm guest-only" href="login.html">Login</a>
+          <button class="btn btn-outline-light btn-sm user-only" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 class="mb-3">Our Menu</h2>
+
+    <div class="row g-2 mb-3">
+      <div class="col-md-8">
+        <input type="text" id="searchBox" class="form-control" placeholder="Search for a meal..." oninput="getMenu()">
+      </div>
+      <div class="col-md-4">
+        <select id="categoryBox" class="form-select" onchange="getMenu()">
+          <option value="">All categories</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="message"></div>
+    <div class="row g-3 mb-4" id="menuGrid"></div>
+  </div>
+
+  <footer class="site-footer mt-auto">
+    <div class="container py-4">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <img src="images/logo.jpg" alt="Naija Kitchen" height="100" class="d-block mb-2 logo-blend">
+          <p class="small mb-0">Good Food. Good Life.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h6>Quick links</h6>
+          <ul class="list-unstyled small mb-0">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="index.html">Menu</a></li>
+            <li><a href="home.html#about">About Us</a></li>
+            <li><a href="home.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-5">
+          <h6>Visit us</h6>
+          <p class="small mb-1">Choba Junction, Port Harcourt</p>
+          <p class="small mb-1">07015775291 &middot; banyiepromise@gmail.com</p>
+          <p class="small mb-0">Mon to Sat: 9:00am to 8:00pm<br>Sunday: 12:00pm to 8:00pm</p>
+        </div>
+      </div>
+      <hr class="my-3 border-secondary">
+      <div class="text-center small">&copy; 2026 Naija Kitchen. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- cart window -->
+  <div class="modal fade" id="cartModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Your Cart</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="cartList"></div>
+          <p class="fw-bold">Total: <span id="cartTotal">₦0</span></p>
+          <hr>
+          <div class="mb-2">
+            <label class="form-label" for="address">Delivery address</label>
+            <input type="text" id="address" class="form-control" placeholder="At least 10 characters">
+          </div>
+          <div class="mb-2">
+            <label class="form-label" for="phone">Phone number</label>
+            <input type="text" id="phone" class="form-control" placeholder="08012345678">
+          </div>
+          <div id="cartMessage"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" onclick="placeOrder()">Place Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Orders | Naija Kitchen</title>
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/logo.jpg">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="home.html">Naija Kitchen</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item ">
+            <a class="nav-link" href="home.html">Home</a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="index.html">Menu</a>
+          </li>
+          <li class="nav-item not-admin">
+            <a class="nav-link" href="home.html#about">About Us</a>
+          </li>
+          <li class="nav-item not-admin">
+            <a class="nav-link" href="home.html#contact">Contact Us</a>
+          </li>
+          <li class="nav-item customer-only">
+            <a class="nav-link active" href="orders.html">My Orders</a>
+          </li>
+          <li class="nav-item admin-only">
+            <a class="nav-link" href="admin-menu.html">Manage Menu</a>
+          </li>
+          <li class="nav-item admin-only">
+            <a class="nav-link" href="admin-orders.html">Orders</a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <span class="navbar-text me-2 d-none d-xl-inline user-only" id="userEmail"></span>
+          <a class="btn btn-outline-light btn-sm guest-only" href="login.html">Login</a>
+          <button class="btn btn-outline-light btn-sm user-only" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mb-4">
+    <h2 class="mb-3">My Orders</h2>
+    <div id="message"></div>
+    <div id="orderList"></div>
+  </div>
+
+  <footer class="site-footer mt-auto">
+    <div class="container py-4">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <img src="images/logo.jpg" alt="Naija Kitchen" height="100" class="d-block mb-2 logo-blend">
+          <p class="small mb-0">Good Food. Good Life.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h6>Quick links</h6>
+          <ul class="list-unstyled small mb-0">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="index.html">Menu</a></li>
+            <li><a href="home.html#about">About Us</a></li>
+            <li><a href="home.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-5">
+          <h6>Visit us</h6>
+          <p class="small mb-1">Choba Junction, Port Harcourt</p>
+          <p class="small mb-1">07015775291 &middot; banyiepromise@gmail.com</p>
+          <p class="small mb-0">Mon to Sat: 9:00am to 8:00pm<br>Sunday: 12:00pm to 8:00pm</p>
+        </div>
+      </div>
+      <hr class="my-3 border-secondary">
+      <div class="text-center small">&copy; 2026 Naija Kitchen. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- edit order window -->
+  <div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Order</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="editLines"></div>
+          <hr>
+          <div class="mb-2">
+            <label class="form-label" for="editAddress">Delivery address</label>
+            <input type="text" id="editAddress" class="form-control">
+          </div>
+          <div class="mb-2">
+            <label class="form-label" for="editPhone">Phone number</label>
+            <input type="text" id="editPhone" class="form-control">
+          </div>
+          <div id="editMessage"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" onclick="saveEdit()">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>
