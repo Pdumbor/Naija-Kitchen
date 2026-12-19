@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/';
+const API_URL = 'https://naija-kitchen-api.onrender.com/';
 
 // the login details are kept in the browser with localStorage
 function getToken(){
